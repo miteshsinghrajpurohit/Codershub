@@ -1,0 +1,82 @@
+{% load static %}
+
+<!--
+Author: W3layouts
+Author URL: http://w3layouts.com
+-->
+<!doctype html>
+<html lang="zxx">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Coder's Hub</title>
+  <!-- Template CSS -->
+  <link href="//fonts.googleapis.com/css?family=Poppins:300,400,400i,500,600,700&display=swap" rel="stylesheet">
+  <link href="//fonts.googleapis.com/css2?family=Limelight&display=swap" rel="stylesheet">
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="{% static 'user/assets/css/style-starter.css' %}">
+  <!-- Template CSS -->
+</head>
+
+<body>
+  <!--header-->
+  {% include 'user/common/header.html' %}
+  <!--/header-->
+   <!-- about breadcrumb -->
+   
+  <!-- //about breadcrumb -->
+  <!-- /content-6-->
+  {% block content %}
+  {%endblock%}
+  <!-- team -->
+  <!-- footer-66 -->
+  {% include 'user/common/footer.html' %}
+  <!--//footer-66 -->
+  <!-- Template JavaScript -->
+  <script src="{% static 'user/assets/js/jquery-3.3.1.min.js' %}"></script>
+  <script src="{% static 'user/assets/js/theme-change.js' %}"></script>
+  <!-- disable body scroll which navbar is in active -->
+  <script>
+    $(function () {
+      $('.navbar-toggler').click(function () {
+        $('body').toggleClass('noscroll');
+      })
+    });
+  </script>
+  <!-- disable body scroll which navbar is in active -->
+  <!--/MENU-JS-->
+  <script>
+    $(window).on("scroll", function () {
+      var scroll = $(window).scrollTop();
+
+      if (scroll >= 80) {
+        $("#site-header").addClass("nav-fixed");
+      } else {
+        $("#site-header").removeClass("nav-fixed");
+      }
+    });
+
+    //Main navigation Active Class Add Remove
+    $(".navbar-toggler").on("click", function () {
+      $("header").toggleClass("active");
+    });
+    $(document).on("ready", function () {
+      if ($(window).width() > 991) {
+        $("header").removeClass("active");
+      }
+      $(window).on("resize", function () {
+        if ($(window).width() > 991) {
+          $("header").removeClass("active");
+        }
+      });
+    });
+  </script>
+  <!--//MENU-JS-->
+
+  <script src="{% static 'user/assets/js/bootstrap.min.js' %}"></script>
+
+</body>
+
+</html>

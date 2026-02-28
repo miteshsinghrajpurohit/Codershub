@@ -1,0 +1,53 @@
+{% extends 'myadmin/common/layout.html' %}
+
+{% block content %}
+
+
+
+
+<section class="wrapper">
+        <div class="table-agile-info">
+ <div class="panel panel-default">
+    <div class="panel-heading">
+     All SubTechnologies
+    </div>
+    <div>
+      <table class="table" ui-jq="footable" ui-options='{
+        "paging": {
+          "enabled": true
+        },
+        "filtering": {
+          "enabled": true
+        },
+        "sorting": {
+          "enabled": true
+        }}'>
+        <thead>
+          <tr>
+            <th data-breakpoints="xs">SUBID</th>
+            <th>SubTechnologiesName</th>
+            <th>Technology</th>
+            <th>Delete</th>
+            <th>Edit</th>
+            
+          </tr>
+        </thead>
+        <tbody>
+           {% for row in result %}
+          <tr data-expanded="true">
+            <td>{{row.id}}</td>
+            <td>{{row.subtech_name}}</td>
+            <td>{{row.technology}}</td>
+            <td><a href="/myadmin/delete_subtech/{{row.id}}">delete</a></td>
+            <td><a href="/myadmin/edit_subtech/{{row.id}}">edit</a></td>
+          </tr>
+          {% endfor %}
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+{% endblock %}

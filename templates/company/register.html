@@ -1,0 +1,112 @@
+{% extends 'company/common/layout.html' %}
+
+
+{% block content %}
+{% load static %}
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title"> Registration</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span> Register </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<section class="w3l-contact-11">
+		<div class="form-41-mian py-5">
+			<div class="container py-lg-4">
+			  <div class="row align-form-map">
+				<div class="col-lg-2 contact-left pr-lg-4">
+					<div class="partners">
+					 
+					</div>
+				  </div>
+				<div class="col-lg-8 form-inner-cont">
+					<div class="title-content text-left">
+						<h3 class="hny-title mb-lg-5 mb-4">Get Registered Here!</h3>
+					</div>
+				  <form action="https://sendmail.w3layouts.com/submitForm" method="post" class="signin-form">
+					<div class="row con-two">
+					<div class="col-lg-6 form-input">
+					  <input type="fname" name="fname" id="fname" placeholder="First Name" required="" />
+					</div>
+					<div class="col-lg-6 form-input">
+						<input type="lname" name="lname" id="lname" placeholder="Last Name" required="" />
+					</div>
+					</div>
+					<div class="row con-two">
+					<div class="col-lg-6 form-input">
+					  <input type="email" name="email" id="email" placeholder="Email" required="" />
+					</div>
+					<div class="col-lg-6 form-input">
+						<input type="text" name="contact" placeholder="Contact Number" class="contact-input" />
+					</div>
+					</div>
+					<div class="row con-two">
+
+					<div class="col-lg-6 form-input">
+					  <input type="date" name="Dob" id="dob" placeholder="Date of Birth" required="" />
+					</div>
+					<div class="col-lg-6 form-input">
+						 
+  <label for="gender">Select Gender:</label>
+  <select id="gender" name="gender">
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+   
+    
+  </select>
+					</div>
+					</div>
+					<div class="form-input">
+					  <textarea placeholder="Address" name="add" id="add" required=""></textarea>
+					</div>
+					<div class="row con-two">
+
+					<div class="col-lg-6 form-input">
+					   <label for="state">Select State:</label>
+  <select id="state" name="state">
+    <option value="guj">Gujarat</option>
+    <option value="raj">Rajasthan</option>
+    <option value="Punjab">Punjab</option>
+    
+  </select>
+					</div>
+					<div class="col-lg-6 form-input">
+						  <label for="city">Select city:</label>
+  <select id="city" name="city">
+    <option value="ahmedabad">Ahmedabad</option>
+    <option value="surat">Surat</option>
+    <option value="Udaipur">Udaipur</option>
+  
+  </select>
+					</div>
+					</div>
+					<div class="row con-two">
+					<div class="col-lg-6 form-input">
+					  <input type="password" name="pwd" id="pwd" placeholder="Password" required="" />
+					</div>
+					<div class="col-lg-6 form-input">
+						<input type="password" name="cpwd" placeholder="Confirm Password" class="contact-input" />
+					</div>
+					</div>
+
+					<div class="submit-button text-lg-right">
+					   <button type="submit" class="btn btn-style">submit</button>
+				    </div>
+				  </form>
+				</div>
+				<div class="col-lg-2 contact-left pr-lg-4">
+					<div class="partners">
+					 
+					</div>
+				  </div>
+			  </div>
+			</div>
+		  </div>
+		  
+	  </section>
+	   {% endblock %}

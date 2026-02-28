@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coderhub-config
+data:
+  DB_NAME: coderhub
+  DB_USER: root
+  DB_HOST: mysql
+  DB_PORT: "3306"

@@ -1,0 +1,63 @@
+{% extends 'user/common/layout.html' %}
+
+
+{% block content %}
+
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">All Feedback</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span>All Feedback</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<br>
+
+<section class="w3l-contact-11">
+		<div class="form-41-mian py-5">
+			<div class="container py-lg-4">
+			  <div class="row align-form-map">
+				<div class="col-lg-6 contact-left pr-lg-4">
+					<div class="partners">
+					  <div class="cont-details">
+						<div class="title-content text-left">
+							<h6 class="sub-title">Drop Us</h6>
+							<br/>
+							<h3 class="hny-title">Get In Touch</h3>
+						</div>
+						
+						<p class="mt-3 mb-4 pr-lg-5">Hi there, We are available 24/7 by fax, e-mail or by phone. Drop us line so we can talk
+						  futher about that.</p>
+						
+					  </div>
+					 
+					</div>
+				  </div>
+				<div class="col-lg-6 form-inner-cont">
+					<div class="title-content text-left">
+						<h3 class="hny-title mb-lg-5 mb-4">Send Us A feedback</h3>
+					</div>
+				  <form action="" method="post" class="signin-form">
+				  	{% csrf_token %}
+					<div class="form-input">
+					  <input type="text" name="rating" id="w3lName" placeholder="rating between 1-5" required="" pattern="[0-9]{1}" title="Must be A Number between 1-9" />
+					</div>
+					
+					<div class="form-input">
+					 <textarea placeholder="message" name="message" id="w3lMessage" required="" minlength="10" title="Must be atleast 10 Charecters" ></textarea>
+					</div>
+					<div class="submit-button text-lg-right">
+					   <button type="submit" class="btn btn-style">Post Feedback</button>
+				    </div>
+				  </form>
+				</div>
+			  </div>
+			</div>
+		  </div>
+		  
+	  </section>
+	   {% endblock %}

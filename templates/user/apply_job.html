@@ -1,0 +1,54 @@
+{% extends 'user/common/layout.html' %}
+
+
+{% block content %}
+{% load static %}
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">Apply to Lates Job</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span> Apply Job </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+<section class="w3l-contact-11">
+		<div class="form-41-mian py-5">
+			<div class="container py-lg-4">
+			  <div class="row align-form-map">
+				<div class="col-lg-4 contact-left pr-lg-4">
+					<div class="partners">
+					  
+					  <img src="{% static 'user/assets/images/ap2.png'%}" style="height: 200px; width: 200px; position: relative;top:100px; left: 100px;">
+					</div>
+				  </div>
+				<div class="col-lg-6 form-inner-cont">
+					<div class="title-content text-left">
+						<h3 class="hny-title mb-lg-5 mb-4">apply job</h3>
+					</div>
+				  <form action="" method="post" class="signin-form" enctype="multipart/form-data">
+					{% csrf_token %}
+
+					
+					<div class="form-input">
+					  <textarea placeholder="Write Something to Highlight you" name="about" id="w3lMessage" required=""></textarea>
+					</div>
+
+					<div class="form-input">
+					  <input type="file" name="resume" id="w3lName" placeholder="" />
+					</div>
+
+
+					<div class="submit-button text-lg-right">
+					   <button type="submit" class="btn btn-style">Submit</button>
+				    </div>
+				  </form>
+				</div>
+			  </div>
+			</div>
+		  </div>
+		  
+	  </section>
+	   {% endblock %}

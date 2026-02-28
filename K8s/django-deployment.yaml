@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coderhub-django
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: coderhub-django
+  template:
+    metadata:
+      labels:
+        app: coderhub-django
+    spec:
+      containers:
+        - name: django
+          image: miteshsingh/codershub:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: coderhub-config
+            - secretRef:
+                name: coderhub-secret

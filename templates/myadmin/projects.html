@@ -1,0 +1,62 @@
+{% extends 'myadmin/common/layout.html' %}
+
+{% block content %}
+
+
+
+
+<section class="wrapper">
+        <div class="table-agile-info">
+ <div class="panel panel-default">
+    <div class="panel-heading">
+     projects
+    </div>
+    <div>
+      <table class="table" ui-jq="footable" ui-options='{
+        "paging": {
+          "enabled": true
+        },
+        "filtering": {
+          "enabled": true
+        },
+        "sorting": {
+          "enabled": true
+        }}'>
+        <thead>
+          <tr>
+            <td>PId</td>
+            <td>Title</td>
+            <td>Abstract</td>
+            <td>Technology</td>
+            <td>Database</td>
+            <td>Tool</td>
+            <td >Download</td>
+                       
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in result %}
+        <tr>
+          <td>{{row.id}}</td>
+          <td>{{row.title}}</td>
+          <td>{{row.abstract}}</td>
+          <td>{{row.subtechnology}}</td>
+          <td>{{row.dbname}}</td>
+          <td>{{row.tools}}</td>
+          <td>
+            <a href="/media/{{row.pdoc}}" download="" style="color: Blue">Document</a> |
+            <a href="/media/{{row.pzip}}" download="" style="color: red">SourceCode</a>
+
+            </td>
+        </tr>
+      {% endfor %}
+          
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+{% endblock %}

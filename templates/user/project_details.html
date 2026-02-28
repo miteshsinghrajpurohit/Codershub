@@ -1,0 +1,76 @@
+{% extends 'user/common/layout.html' %}
+
+
+{% block content %}
+{% load static %}
+
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">Download Project</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span>Project with Source Code</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<br>
+<section class="w3l-contact-11">
+		<br/>
+		<h1 align="center">{{row.title}}</h1>
+		<br/>
+		<table border="1" align="center" cellpadding="10" cellspacing="1" width="800">
+			<tr>
+				<td>PId</td>
+				<td>{{row.id}}</td>
+			</tr>
+			<tr>
+				<td>Title</td>
+				<td>{{row.title}}</td>
+			</tr>
+			<tr>
+				<td>Abstract</td>
+				<td>{{row.abstract}}</td>
+			</tr>
+			<tr>
+				<td>Project Description</td>
+				<td>{{row.description}}</td>
+			</tr>
+			<tr>
+				<td>Technology</td>
+				<td>{{row.subtechnology}}</td>
+			</tr>
+			<tr>
+				<td>Database</td>
+				<td>{{row.dbname}}</td>
+			</tr>
+			<tr>
+				<td>Tool</td>
+				<td>{{row.tools}}</td>
+			</tr>
+			<tr>
+				<td >Project Document</td>
+				<td><a href="/media/{{row.pdoc}}" download="" style="color: red">Download Document</td>
+			</tr>
+			<tr>
+				<td>Source Code</td>
+				<td><a href="/media/{{row.pzip}}" download="" style="color: red">Download Source Code</td>
+			</tr>
+			
+					
+					
+					
+					
+					
+					
+					
+				
+			
+		</table>
+		  
+	  </section>
+<br/>
+<br/>
+	   {% endblock %}

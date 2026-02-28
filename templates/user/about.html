@@ -1,0 +1,55 @@
+{% extends 'user/common/layout.html' %}
+{% block content %}
+{% load static %}
+
+  <section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">About Us</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span> About </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- //about breadcrumb -->
+  <!-- /content-6-->
+  
+  <section class="w3l-content-6">
+    <!-- /content-6-main-->
+    <div class="content-6-mian py-5">
+      <div class="container py-lg-5">
+        <div class="content-info-in row">
+          <div class="col-lg-6">
+            <img src="{% static 'user/assets/images/istockphoto-1148395111-612x612.jpg' %}" alt="" class="img-fluid">
+          </div>
+          <div class="col-lg-6 mt-lg-0 mt-5 about-right-faq align-self  pl-lg-4">
+            <div class="title-content text-left mb-2">
+              <h6 class="sub-title">About Company</h6>
+              <h3 class="hny-title">We are qualified &
+                of experience in this field</h3>
+            </div>
+            <p class="mt-3">Coder’s Hub is a Web Application which is the combination of  discussion forum where user from the It field can post their project related queries from different technology with screenshot and get solution from others, Project Management where developers can upload project with source code to help beginners in learning technology along with Project and Job Portal where Employer can post the job and get the application for respective jobs.</p>
+            <p class="mt-3">We provide job in different technologies.Company has post a job in different technology.We also provide project template for users.We also provide the solution of technical query.</p>
+            <br/>
+            <h4>We Focus On:</h4>
+           
+            <ol type="a" style="position: relative;right: 35px;top: 10px; line-height: 25px;">
+            <li>Solutions to get Solved Technical Queries</li>
+            <li>Overcome Gaps between Employer and Seeker</li>
+            <li>Project Upload and Download for Learing Purpose at free of cost</li>
+          </ol>
+            
+          </div>
+
+
+          
+        
+        </div>
+      </div>
+    </div>
+    
+
+  </section>
+{% endblock %}

@@ -1,0 +1,94 @@
+<header id="site-header" class="fixed-top">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <h1><a class="navbar-brand" href="/user/home">
+            <span>Coder's</span>Hub
+          </a></h1>
+        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa icon-expand fa-bars"></span>
+          <span class="fa icon-close fa-times"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav" style="position: relative; left: 130px; top:5px;">
+            <li class="nav-item active">
+              <a class="nav-link" href="/user/home">Home </a>
+            </li>
+           
+            {% if request.user.is_authenticated %}
+                <li class="nav-item">
+                  <a class="nav-link" href="/user/query">Post Query</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/user/all_queries">Technical Queries</a>
+                </li>
+                <li class="nav-item">
+              <a class="nav-link" href="/user/project">upload/Download Projects</a>
+            </li>
+             <li class="nav-item">
+              <a class="nav-link" href="/user/job">View Job</a>
+            </li>
+            <li class="nav-item">
+                  <a class="nav-link" href="/user/feedback">Feedback</a>
+                </li>
+               
+             
+                <li class="nav-item">
+                <a class="nav-link" href="/user/logout" style="color: red">Logout</a>
+              </li>
+            {% else %}
+              
+               <li class="nav-item">
+              <a class="nav-link" href="/user/about">About</a>
+            </li>
+               <li class="nav-item">
+              <a class="nav-link" href="/user/contact">contact</a>
+            </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/user/login">User Login</a>
+              </li>
+               
+              <li class="nav-item">
+                <a class="nav-link" href="/user/companylogin">Company Login</a>
+              </li>
+            {% endif %}
+
+
+            
+            
+            
+           <!--  <li class="nav-item">
+              <a class="nav-link" href="/user/any_query">anyquery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/user/password">password</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/user/feedback">feedback</a>
+            </li>
+             <li class="nav-item">
+              <a class="nav-link" href="/user/apply_job">apply_job</a>
+            </li> -->
+            
+           <!--  <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li> -->
+          </ul>
+          <!-- <ul class="navbar-nav search-right mt-lg-0 mt-2">
+            <li class="nav-item mr-3" title="Search"><a href="#search" class="btn search-search">
+                <span class="fa fa-search" aria-hidden="true"></span></a></li>
+            <li class="nav-item"><a href="/user/contact" class="btn btn-primary d-none d-lg-block btn-style mr-2">Contact
+                Us</a></li>
+          </ul> -->
+
+          <!-- //toggle switch for light and dark theme -->
+          <!-- search popup -->
+         
+          <!-- /search popup -->
+        </div>
+        <!-- toggle switch for light and dark theme -->
+        
+      </nav>
+    </div>
+  </header>

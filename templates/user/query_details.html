@@ -1,0 +1,84 @@
+{% extends 'user/common/layout.html' %}
+
+
+{% block content %}
+{% load static %}
+
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">Post Your Answer</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span>Post Your Answer</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<br>
+<section class="w3l-contact-11">
+		<br/>
+		<h1 align="center">{{row.title}}</h1>
+		<br/>
+		<table border="1" align="center" cellpadding="10" cellspacing="1" width="800">
+			<tr>
+				<th data-breakpoints="xs">ID</th>
+				<td>{{row.id}}</td>
+			</tr>
+			<tr>
+		            <th>Title</th>
+		            <td>{{row.title}}</td>
+            </tr>
+            <tr>
+		            <th>description</th>
+		            <td>{{row.description}}</td>
+		    </tr>
+		    <tr>
+		            <th>Technology</th>
+		            <td>{{row.description}}</td>
+		    </tr>
+		    <tr>
+		            <th>SubTechnology</th>
+		            <td>{{row.technology}}</td>
+	        </tr>
+	        <tr>
+		            <th>Posted Date</th>
+		            <td>{{row.subtechnology}}</td>
+	        </tr>
+	        <tr>
+		            <th>View More Details</th>
+		            <td>{{row.date}}</td>
+		            
+			</tr>
+			<tr>
+		            <th>Screenshot of Error</th>
+		            <td><img src="/media/{{row.image}}" height="200" width="400"></td>
+		            
+			</tr>
+			
+            <tr>
+              
+              <td colspan=""><a href="/user/answer/{{row.id}}" class="btn btn-style">Post Your answer</a>
+              </td>
+              <td colspan="2"><a href="/user/all_answers/{{row.id}}" class="btn btn-style">View All Answers</a>
+              </td>
+              
+            </tr>
+          
+			
+					
+					
+					
+					
+					
+					
+					
+				
+			
+		</table>
+		  
+	  </section>
+<br/>
+<br/>
+	   {% endblock %}

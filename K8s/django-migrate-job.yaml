@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: coderhub-django-migrations
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: django-migrate
+          image: miteshsingh/codershub:latest
+          imagePullPolicy: Always
+
+          command:
+            - sh
+            - -c
+            - |
+              python manage.py migrate &&
+              python manage.py collectstatic --noinput
+
+          envFrom:
+            - configMapRef:
+                name: coderhub-config
+            - secretRef:
+                name: coderhub-secret

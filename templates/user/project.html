@@ -1,0 +1,51 @@
+{% extends 'user/common/layout.html' %}
+
+
+{% block content %}
+{% load static %}
+
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">Download Project</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span>Project with Source Code</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<br>
+<section class="w3l-contact-11">
+		<br/>
+		<h2 align="center">Download Projects&nbsp; | &nbsp; <a href="/user/upload_project" style="color: blue">Click Here to Upload Project</a></h2>
+		<br/>
+		<table border="1" align="center" cellpadding="10" cellspacing="1" width="800">
+			<tr style=" background-color:orange; color: black;">
+				<td>PId</td>
+				<td>Title</td>
+				<td>Abstract</td>
+				<td>Technology</td>
+				<td>Database</td>
+				<td>Tool</td>
+				<td >View More Details</td>
+			</tr>
+			{% for row in result %}
+				<tr>
+					<td>{{row.id}}</td>
+					<td>{{row.title}}</td>
+					<td>{{row.abstract}}</td>
+					<td>{{row.subtechnology}}</td>
+					<td>{{row.dbname}}</td>
+					<td>{{row.tools}}</td>
+					<td><a href="/user/project_details/{{row.id}}" style="color: blue">View More Details</td>
+				</tr>
+			{% endfor %}
+        
+		</table>
+		  
+	  </section>
+<br/>
+<br/>
+	   {% endblock %}

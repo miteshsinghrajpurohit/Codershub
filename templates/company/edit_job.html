@@ -1,0 +1,106 @@
+{% extends 'company/common/layout.html' %}
+
+{% block content %}
+<section class="wrapper">
+        <div class="form-w3layouts">
+            <!-- page start-->
+            
+            <div class="row">
+                <div class="col-lg-12">
+                    <section class="panel">
+                        <header class="panel-heading">
+                         Update Job
+                            
+                        </header>
+                            <div class="panel-body">
+                            <div class=" form">
+                                <form class="cmxform form-horizontal " id="commentForm" method="post" action="/company/update_job/{{row.id}}">
+                                    {% csrf_token %}
+                                    <div class="form-group ">
+                                        <label for="cname" class="control-label col-lg-3">TITLE</label>
+                                        <div class="col-lg-6">
+                                            <input class=" form-control" id="cname" name="title" minlength="2" type="text" value="{{row.title}}" required="">
+                                        </div>
+                                    </div>
+
+                            <div class="form-group ">
+                                        <label for="ccomment" class="control-label col-lg-3">DESCRIPTION</label>
+                                        <div class="col-lg-6">
+                                            <textarea class="form-control " id="ccomment" name="description" required="">
+                                                {{row.description}}
+                                            </textarea>
+                                        </div>
+                                    </div>
+
+                            <div class="form-group ">
+                                        <label for="cname" class="control-label col-lg-3">JOB TYPE</label>
+                                        <div class="col-lg-6">
+                                            
+                                            <select class="form-control" name="job_type">
+                                                
+                                                <option >FullTime</option>
+                                                <option >PartTime</option>
+                                            </select>
+                                    </div>
+
+                                    </div>
+
+                            <div class="form-group ">
+                                        <label for="cname" class="control-label col-lg-3">VACANCIES</label>
+                                        <div class="col-lg-6">
+                                            <input class=" form-control" id="cname" name="vacancy" type="text" required="" value="{{row.vacancy}}">
+                                        </div>
+                                    </div>
+
+                            <div class="form-group ">
+                                        <label for="cname" class="control-label col-lg-3">MINIMUM SALARY</label>
+                                        <div class="col-lg-6">
+                                            <input class=" form-control" id="cname" name="min_salary"  type="text" required="" value="{{row.min_salary}}">
+                                        </div>
+                                    </div>
+
+                            <div class="form-group ">
+                                        <label for="cname" class="control-label col-lg-3">MAXIMUM SALARY</label>
+                                        <div class="col-lg-6">
+                                            <input class=" form-control" id="cname" name="max_salary" value="{{row.max_salary}}" type="text" required="">
+                                        </div>
+                                    </div>
+
+                            <div class="form-group ">
+                                        <label for="cname" class="control-label col-lg-3">EXPERIENCE FROM</label>
+                                        <div class="col-lg-6">
+                                            <input class=" form-control" id="cname" name="exp_from"  type="text" required="" value="{{row.exp_from}}">
+                                        </div>
+                                    </div>
+
+                            <div class="form-group ">
+                                        <label for="cname" class="control-label col-lg-3">EXPERIENCE TO</label>
+                                        <div class="col-lg-6">
+                                            <input class=" form-control" id="cname" name="exp_to"  type="text" required="" value="{{row.exp_to}}">
+                                        </div>
+                                    </div>
+
+                            
+
+                                    </br></br>
+
+                             <div class="form-group">
+                                        <div class="col-lg-offset-3 col-lg-6">
+                                            <button class="btn btn-primary" type="submit">Update</button>
+                                            <button class="btn btn-default" type="button">Cancel</button>
+                                        </div>
+                                    </div>
+
+                           
+                                </form>
+                            </div>
+
+                        </div>
+                    </section>
+                </div>
+            </div>
+            
+            <!-- page end-->
+        </div>
+</section>
+{% endblock %}

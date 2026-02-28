@@ -1,0 +1,68 @@
+{% extends 'user/common/layout.html' %}
+
+
+{% block content %}
+{% load static %}
+
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">Download Project</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span>Project with Source Code</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<br>
+<section class="w3l-contact-11">
+		<br/>
+		<h1 align="center">{{row.title}}</h1>
+		<br/>
+		<table border="1" align="center" cellpadding="10" cellspacing="1" width="800">
+			<tr>
+				<th data-breakpoints="xs">ID</th>
+				<td>{{row.id}}</td>
+			</tr>
+			<tr>
+	            <th>Title</th>
+	            <td>{{row.title}}</td>
+		    </tr>
+		    <tr>
+	            <th>Job Description</th>
+	            <td>{{row.description}}</td>
+		    </tr>
+		    <tr>
+		            <th>JobType</th>
+		            <td>{{row.job_type}}</td>
+		    </tr>
+		    <tr>
+		            <th>Vacancies</th>
+		            <td>{{row.vacancy}}</td>
+            </tr>
+            <tr>
+            	<th>Salary</th>
+            	<td>{{row.min_salary}} - {{row.max_salary}} </td>
+            </tr>
+            <tr>
+		            <th>Experience</th>
+		            <td>{{row.exp_from}} Yrs - {{row.exp_to}} Yrs </td>
+            </tr>
+            <tr>
+		            <th>Posted Date</th>
+		            <td>{{row.date}}</td>
+            </tr>
+            <tr>
+		            <th colspan="2" align="center" style="color: red !important"><a href="/user/apply_job/{{row.id}}">Apply to this Job</a></th>
+		            
+            </tr>
+
+		      
+		</table>
+		  
+	  </section>
+<br/>
+<br/>
+	   {% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'user/common/layout.html' %}
+
+
+{% block content %}
+{% load static %}
+
+<style type="text/css">
+	select
+	{
+		    outline: none;
+    width: 100%;
+    font-size: 16px;
+    padding: 0px 15px;
+    margin-bottom: 25px;
+    color: #777;
+    height: 50px;
+    text-align: left;
+    -webkit-appearance: none;
+    background: var(--bg-color);
+    padding-left: 15px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius);
+	}
+</style>
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">Company Registration</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span>Company Registration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<section class="w3l-contact-11">
+		<div class="form-41-mian py-5">
+			<div class="container py-lg-4">
+			  <div class="row align-form-map">
+				<div class="col-lg-2 contact-left pr-lg-4">
+					<div class="partners">
+					 
+					</div>
+				  </div>
+				<div class="col-lg-8 form-inner-cont">
+					<div class="title-content text-left">
+						<h3 class="hny-title mb-lg-5 mb-4">Get Registered Here!</h3>
+					</div>
+				  <form action="" method="post" class="signin-form" enctype="multipart/form-data">
+				  	{% csrf_token %}
+					<div class="row con-two">
+					<div class="col-lg-12 form-input">
+					  <input type="text" name="fname" id="cname" placeholder="Company First Name" 
+					  required="" pattern="[A-Za-z]{3,30}" title="Company Name Must Be More Than 3 Characters" />
+					</div>
+					<div class="col-lg-12 form-input">
+					  <input type="text" name="lname" id="cname" placeholder="Company Last Name" required="" pattern="[A-Za-z]{3,30}" title="Company Last Name Must Be More Than 3 Characters" />
+					</div>
+					
+					</div>
+					<div class="form-input">
+					  <textarea placeholder="About Company" name="about" id="about" required=""
+					  minlength="10" title="Message Must Be More Than 10 Characters"></textarea>
+					</div>
+					<div class="row con-two">
+					<div class="col-lg-6 form-input">
+					  <input type="email" name="email" id="email" placeholder="Email" required="" title="Invalid Email" />
+					</div>
+					<div class="col-lg-6 form-input">
+						<input type="url" name="website" placeholder="http://www.example.com" class="contact-input" required="" />
+					</div>
+					</div>
+					<div class="row con-two">
+					<div class="col-lg-6 form-input">
+					  <input type="text" name="contact" id="con" placeholder="Contact Number" required="" pattern="[0-9]{10}" title="Contact Must Be Of 10 Numbers" />
+					</div>
+					<div class="col-lg-6 form-input">
+						<input type="text" name="location" placeholder="Location" class="contact-input" 
+						pattern="[A-Za-z]+" title="Location Must Be Only Characters" />
+					</div>
+					</div>
+					<div class="row con-two">
+
+					<div class="col-lg-6 form-input">
+					  <input type="date" name="ed" id="ed" placeholder="Estlablished Date" required="" max="2021-01-01" title="Invalid Name" />
+					</div>
+					
+					</div>
+					
+					<div class="row con-two">
+
+					<div class="col-lg-6 form-input">
+					  <select id="comp_type" name="comp_type" required="">
+					  	<option value="">--Company Type--</option>
+					    <option >Propriter</option>
+					    <option >Partnership</option>
+					     <option >Private Limited</option>
+					     <option >Limited</option>
+					    
+					    
+					  </select>
+					</div>
+
+					<div class="col-lg-6 form-input">
+					  <input type="text" name="username" id="pwd" placeholder="Username" required="" 
+					  pattern="[A-Za-z]{3,30}" title="User Name Must Be More Than 3 Characters" />
+					</div>
+					
+					</div>
+					<div class="row con-two">
+					<div class="col-lg-6 form-input">
+					  <input type="password" name="password" id="pwd" placeholder="Password" required="" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" />
+					</div>
+					<div class="col-lg-6 form-input">
+						<input type="password" name="cpassword" placeholder="Confirm Password" class="contact-input" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" />
+					</div>
+					</div>
+
+					<div class="row con-two">
+					
+					
+					</div>
+
+					<div class="submit-button text-lg-right">
+					   <button type="submit" class="btn btn-style">submit</button>
+				    </div>
+				  </form>
+				</div>
+				<div class="col-lg-2 contact-left pr-lg-4">
+					<div class="partners">
+					 
+					</div>
+				  </div>
+			  </div>
+			</div>
+		  </div>
+		  
+	  </section>
+	   {% endblock %}

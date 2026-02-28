@@ -1,0 +1,87 @@
+{% extends 'myadmin/common/layout.html' %}
+
+{% block content %}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="/resources/demos/style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
+  <script>
+    $( function() {
+      $( ".mydate" ).datepicker({
+        changeMonth: true,
+        changeYear: true,
+        dateFormat: 'yy-mm-dd'
+      });
+    } );
+    </script>
+
+
+
+<section class="wrapper">
+        <div class="table-agile-info">
+ <div class="panel panel-default">
+    <div class="panel-heading">
+     projects
+    </div>
+    <div>
+      <div class="mt-5 text-center">
+        <form class="cmxform form-horizontal" method="post" action="">
+            {% csrf_token %}
+            Form:-<input type="text" name="from_date" id="from_date" class="mydate" value="{{f}}">
+            &nbsp;&nbsp;
+            to:-<input type="text" name="to_date" id="to_date" class="mydate" value="{{t}}">
+          &nbsp;&nbsp;
+          <input type="submit" id="submit" name="submit" value="Search" class="btn btn-primary">
+          <a href="/myadmin/export_project_xls/" class="btn btn-primary">Export</a>
+        </form>
+      </div>
+      <table class="table" ui-jq="footable" ui-options='{
+        "paging": {
+          "enabled": true
+        },
+        "filtering": {
+          "enabled": true
+        },
+        "sorting": {
+          "enabled": true
+        }}'>
+        <thead>
+          <tr>
+            <td>PId</td>
+            <td>Title</td>
+            <td>Abstract</td>
+            <td>Technology</td>
+            <td>Database</td>
+            <td>Tool</td>
+            <td>Date</td>
+            <td >Download</td>
+                       
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in project %}
+        <tr>
+          <td>{{row.id}}</td>
+          <td>{{row.title}}</td>
+          <td>{{row.abstract}}</td>
+          <td>{{row.subtechnology}}</td>
+          <td>{{row.dbname}}</td>
+          <td>{{row.tools}}</td>
+          <td>{{row.date}}</td>
+          <td>
+            <a href="/media/{{row.pdoc}}" download="" style="color: Blue">Document</a> |
+            <a href="/media/{{row.pzip}}" download="" style="color: red">SourceCode</a>
+
+            </td>
+        </tr>
+      {% endfor %}
+          
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+{% endblock %}

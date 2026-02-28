@@ -1,0 +1,58 @@
+{% extends 'user/common/layout.html' %}
+
+
+{% block content %}
+{% load static %}
+
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">Employer Login</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span> Login </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<section class="w3l-contact-11">
+		<div class="form-41-mian py-5">
+			<div class="container py-lg-4">
+			  <div class="row align-form-map">
+				<div class="col-lg-4 contact-left pr-lg-4">
+					<div class="partners">
+					  
+					  <img src="{% static 'user/assets/images/login1.png'%}" style="height: 200px; width: 200px; position: relative;top:100px; left: 100px;">
+					</div>
+				  </div>
+				<div class="col-lg-6 form-inner-cont">
+					<div class="title-content text-left">
+						<h3 class="hny-title mb-lg-5 mb-4">Employer Login</h3>
+					</div>
+				  <form action="" method="post" class="signin-form">
+				  	{% csrf_token %}
+					<div class="form-input">
+					  <input type="text" name="username" id="w3lName" placeholder="Userame" required="" />
+					</div>
+					
+					<div class="form-input">
+					  <input type="password" placeholder="Password" name="password" id="w3lMessage" required="">
+					</div>
+					<div class="submit-button text-lg-right">
+					   <button type="submit" class="btn btn-style">login</button>
+				    </div>
+				    <a href="/user/company" style="position: relative;bottom: 35px;left:150px; color: blue">Not Registered yet ?</a>
+				  </form>
+				</div>
+				<div class="col-lg-2 contact-left pr-lg-4">
+					<div class="partners">
+					  
+					  
+				  </div>
+			  </div>
+			</div>
+		  </div>
+		  
+	  </section>
+	   {% endblock %}

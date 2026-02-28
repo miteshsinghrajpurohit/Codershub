@@ -1,0 +1,92 @@
+{% extends 'myadmin/common/layout.html' %}
+
+{% block content %}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="/resources/demos/style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
+  <script>
+    $( function() {
+      $( ".mydate" ).datepicker({
+        changeMonth: true,
+        changeYear: true,
+        dateFormat: 'yy-mm-dd'
+      });
+    } );
+    </script>
+
+
+
+<section class="wrapper">
+        <div class="table-agile-info">
+ <div class="panel panel-default">
+    <div class="panel-heading">
+     user
+     
+    </div>
+    <div>
+      <div class="mt-5 text-center">
+        <form class="cmxform form-horizontal" method="post" action="">
+            {% csrf_token %}
+            Form:-<input type="text" name="from_date" id="from_date" class="mydate" value="{{f}}">
+            &nbsp;&nbsp;
+            to:-<input type="text" name="to_date" id="to_date" class="mydate" value="{{t}}">
+          &nbsp;&nbsp;
+          <input type="submit" id="submit" name="submit" value="Search" class="btn btn-primary">
+          <a href="/myadmin/export_users_xls/" class="btn btn-primary">Export</a>
+        </form>
+      </div>
+      
+          
+        
+          
+      <table class="table" ui-jq="footable" ui-options='{
+        "paging": {
+          "enabled": true
+        },
+        "filtering": {
+          "enabled": true
+        },
+        "sorting": {
+          "enabled": true
+        }}'>
+        <thead>
+          <tr>
+            <th data-breakpoints="xs">ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>DOB</th>
+            <th>Gender</th>
+            <th>State</th>
+            <th>City</th>       
+            <th>Date</th>       
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in user %}
+          <tr data-expanded="true">
+            <td>{{row.user.id}}</td>
+            <td>{{row.user.first_name}} {{row.user.last_name}}</td>
+            <td>{{row.user.email}}</td>
+            <td>{{row.contact}}</td>
+            <td>{{row.dob}}</td>
+            <td>{{row.gender}}</td>
+            <td>{{row.state}}</td>
+            <td>{{row.city}}</td>
+            <td>{{row.date}}</td>
+            
+          </tr>
+          {% endfor %}
+
+          
+          
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+{% endblock %}

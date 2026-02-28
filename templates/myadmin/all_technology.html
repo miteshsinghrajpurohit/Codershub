@@ -1,0 +1,51 @@
+{% extends 'myadmin/common/layout.html' %}
+
+{% block content %}
+
+
+
+
+<section class="wrapper">
+        <div class="table-agile-info">
+ <div class="panel panel-default">
+    <div class="panel-heading">
+     All Technologies
+    </div>
+    <div>
+      <table class="table" ui-jq="footable" ui-options='{
+        "paging": {
+          "enabled": true
+        },
+        "filtering": {
+          "enabled": true
+        },
+        "sorting": {
+          "enabled": true
+        }}'>
+        <thead>
+          <tr>
+            <th data-breakpoints="xs">ID</th>
+            <th>Technologyname</th>
+            <th>Delete</th>
+            <th>Edit</th>
+            
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in result %}
+          <tr data-expanded="true">
+            <td>{{row.id}}</td>
+            <td>{{row.tech_name}}</td>
+            <td><a href="/myadmin/delete_tech/{{row.id}}">delete</a></td>
+            <td><a href="/myadmin/edit_tech/{{row.id}}">edit</a></td>
+          </tr>
+          {% endfor %}
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+{% endblock %}

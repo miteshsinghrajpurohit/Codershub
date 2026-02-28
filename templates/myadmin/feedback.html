@@ -1,0 +1,56 @@
+{% extends 'myadmin/common/layout.html' %}
+
+{% block content %}
+
+
+
+
+<section class="wrapper">
+        <div class="table-agile-info">
+ <div class="panel panel-default">
+    <div class="panel-heading">
+     feedback
+    </div>
+    <div>
+      <table class="table" ui-jq="footable" ui-options='{
+        "paging": {
+          "enabled": true
+        },
+        "filtering": {
+          "enabled": true
+        },
+        "sorting": {
+          "enabled": true
+        }}'>
+        <thead>
+          <tr>
+            <th data-breakpoints="xs">ID</th>
+            <th>Username</th>
+            <th>Rating</th>
+            <th>message</th>
+            <th>date</th>
+                        
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in result %}
+          <tr data-expanded="true">
+            <td>{{row.id}}</td>
+            <td>{{row.user}}</td>
+            <td>{{row.rating}}</td>
+            <td>{{row.message}}</td>
+            <td>{{row.date}}</td>
+           
+          </tr>
+          {% endfor %}
+
+          
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'user/common/layout.html' %}
+
+
+{% block content %}
+{% load static %}
+
+<section class="w3l-about-breadcrumb position-relative text-center">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+      <div class="container py-lg-5 py-3">
+        <h2 class="title">All Answers</h2>
+        <ul class="breadcrumbs-custom-path mt-2">
+          <li><a href="#url">Home</a></li>
+          <li class="active"><span class="fa fa-angle-double-right mx-2" aria-hidden="true"></span>ALl Answers</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<br>
+<section class="w3l-contact-11">
+		<br/>
+		<h1 align="center">All Answers of Question</h1>
+		<br/>
+		<table border="1" align="center" cellpadding="10" cellspacing="1" width="800">
+			<tr style=" background-color: orange; color: black;">
+				<td>AnsId</td>
+				<td>Username</td>
+				<td>Answer</td>
+				<td>Date</td>
+			</tr>
+			{% for row in result %}
+				<tr>
+					<td>{{row.id}}</td>
+					<td>{{row.user}}</td>
+					<td>{{row.description}}</td>
+					<td>{{row.date}}</td>
+					
+				</tr>
+			{% endfor %}
+        
+		</table>
+		  
+	  </section>
+<br/>
+<br/>
+	   {% endblock %}
